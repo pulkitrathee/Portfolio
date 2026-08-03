@@ -866,3 +866,179 @@ body::before,
         background: var(--ink);
     }
 }
+
+/* Mobile-first layout: keep every section readable and tap-friendly. */
+@media (max-width: 768px) {
+    html {
+        scroll-padding-top: 68px;
+    }
+
+    .nav,
+    .nav.scrolled {
+        min-height: 64px;
+        padding: 10px 20px;
+    }
+
+    .nav-logo img {
+        width: 25px;
+        height: 25px;
+    }
+
+    .nav-items {
+        margin: 0 -20px;
+        padding: 0 20px;
+        border-top: 1px solid transparent;
+    }
+
+    .nav-items.open {
+        border-color: var(--line);
+    }
+
+    .nav-items ul {
+        gap: 2px;
+        padding: 10px 0 6px;
+    }
+
+    .nav-items ul li a {
+        min-height: 46px;
+        justify-content: flex-start;
+        padding: 12px 0;
+    }
+
+    .container {
+        padding: 76px 20px 72px;
+    }
+
+    .container h1 {
+        max-width: 620px;
+        font-size: clamp(2.7rem, 10.5vw, 4.6rem);
+        line-height: 1;
+        letter-spacing: -0.06em;
+    }
+
+    .container p {
+        max-width: 100%;
+        margin-top: 26px;
+        font-size: 1rem;
+        line-height: 1.7;
+        letter-spacing: 0;
+        text-wrap: pretty;
+    }
+
+    .about,
+    .skills,
+    .projects,
+    .contact {
+        padding: 64px 20px;
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .stats {
+        width: 100%;
+    }
+
+    .skill-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .project-grid,
+    .contact-links {
+        grid-template-columns: 1fr;
+    }
+
+    .about h2,
+    .skills h2,
+    .projects h2,
+    .contact h2 {
+        font-size: clamp(2.15rem, 8.5vw, 3.45rem);
+        line-height: 1.04;
+        letter-spacing: -0.05em;
+    }
+
+    .about-copy p:last-child,
+    .contact p,
+    .project-grid p {
+        font-size: 1rem;
+        line-height: 1.7;
+        letter-spacing: 0;
+        text-wrap: pretty;
+    }
+
+    .hero-actions {
+        gap: 10px;
+        margin-top: 28px;
+    }
+
+    .project-grid div {
+        padding: 20px;
+    }
+
+    .project-grid h3 {
+        font-size: 1.15rem;
+    }
+
+    .stats strong {
+        font-size: 1.8rem;
+    }
+
+    .skill-grid span {
+        padding: 17px 0;
+    }
+
+    .contact {
+        padding-bottom: 80px;
+    }
+
+    .contact-link {
+        min-height: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .foot {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 560px) {
+    .skill-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 390px) {
+    .nav-logo span {
+        font-size: 1rem;
+    }
+
+    .menu-toggle {
+        width: 40px;
+        height: 40px;
+    }
+
+    .container h1 {
+        font-size: clamp(2.55rem, 13vw, 3.1rem);
+    }
+
+    .about,
+    .skills,
+    .projects,
+    .contact,
+    .container,
+    .nav,
+    .nav.scrolled,
+    .foot {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .nav-items {
+        margin-left: -16px;
+        margin-right: -16px;
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+}
